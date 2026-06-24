@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: task-management-system
+
+  datasource:
+    # MySQL 配置（生产使用）
+    url: jdbc:mysql://localhost:3306/task_mgmt?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456AAAasdfghjkl
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    # H2 配置（开发/测试使用，取消注释即可切换）
+    # url: jdbc:h2:file:./data/task_mgmt
+    # username: sa
+    # password:
+    # driver-class-name: org.h2.Driver
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+        # H2 时切换为: org.hibernate.dialect.H2Dialect
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+# JWT 配置
+jwt:
+  secret: TaskMgmtSecretKey2024ForJWTTokenGenerationMustBeLongEnough
+  expiration: 86400000  # 24小时（毫秒）
+
+# 新闻API配置
+news:
+  api:
+    url: https://hacker-news.firebaseio.com/v0
+    enabled: true
+    cache-minutes: 30
+
+logging:
+  level:
+    com.taskmgmt: DEBUG

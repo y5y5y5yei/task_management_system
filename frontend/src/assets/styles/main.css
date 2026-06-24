@@ -1,0 +1,130 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* 优先级颜色 */
+.priority-low {
+  color: #67c23a;
+}
+
+.priority-medium {
+  color: #e6a23c;
+}
+
+.priority-high {
+  color: #f56c6c;
+}
+
+.priority-urgent {
+  color: #e040fb;
+  font-weight: bold;
+}
+
+/* 状态标签颜色 */
+.status-tag--TODO {
+  --el-tag-bg-color: #ecf5ff;
+  --el-tag-border-color: #d9ecff;
+  --el-tag-text-color: #409eff;
+}
+
+.status-tag--IN_PROGRESS {
+  --el-tag-bg-color: #fdf6ec;
+  --el-tag-border-color: #faecd8;
+  --el-tag-text-color: #e6a23c;
+}
+
+.status-tag--IN_REVIEW {
+  --el-tag-bg-color: #f0f9eb;
+  --el-tag-border-color: #e1f3d8;
+  --el-tag-text-color: #67c23a;
+}
+
+.status-tag--DONE {
+  --el-tag-bg-color: #f0f9eb;
+  --el-tag-border-color: #e1f3d8;
+  --el-tag-text-color: #67c23a;
+}
+
+.status-tag--CANCELLED {
+  --el-tag-bg-color: #f4f4f5;
+  --el-tag-border-color: #e9e9eb;
+  --el-tag-text-color: #909399;
+}
+
+/* 逾期/临近截止 */
+.task-overdue {
+  border-left: 4px solid #f56c6c;
+}
+
+.task-near-deadline {
+  border-left: 4px solid #e6a23c;
+}
+
+/* 卡片悬浮效果 */
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.task-card {
+  transition: all 0.3s ease;
+}
+
+/* 布局 */
+.page-container {
+  padding: 20px;
+}
+
+.filter-bar {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 统计卡片 */
+.stat-card {
+  text-align: center;
+  padding: 20px;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #909399;
+  margin-top: 8px;
+}
+
+/* 新闻列表 */
+.news-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.news-item:last-child {
+  border-bottom: none;
+}
+
+.news-item:hover {
+  background-color: #f5f7fa;
+}
