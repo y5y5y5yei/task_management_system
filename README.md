@@ -304,6 +304,12 @@ npm run build
 |编译错误|jwt库方法不兼容Jwts.parserBuilder() 被废除|改用Jwts.parser() |
 |编译错误|找不到TaskComment类|不再直接引用 Entity 的 TaskComment，所有 API 输入输出都走 DTO 层|
 
+<img width="1280" height="763" alt="屏幕截图 2026-06-24 202502" src="https://github.com/user-attachments/assets/288a8f8a-01b2-458d-8b19-6beeb1b7aef0" />
+
+<img width="1280" height="763" alt="屏幕截图 2026-06-24 202519" src="https://github.com/user-attachments/assets/2d415cd9-4166-4aea-802f-6a9cca7110a4" />
+
+
+
 ### 8.2 前端问题
 
 | 问题 | 原因 | 解决方案 |
@@ -386,3 +392,12 @@ task-management-system/
     ├── init.sql                      # 数据库脚本
     └── DESIGN.md                     # 本设计文档
 ```
+
+## 10.运行效果
+
+-不放多了就放两张截图吧
+
+<img width="1280" height="731" alt="屏幕截图 2026-06-24 202142" src="https://github.com/user-attachments/assets/350c2408-ab39-4440-838f-a6b24fbb743b" />
+
+<img width="1280" height="730" alt="屏幕截图 2026-06-24 202241" src="https://github.com/user-attachments/assets/484464d6-7e97-4ace-b79a-6e766842183c" />
+
