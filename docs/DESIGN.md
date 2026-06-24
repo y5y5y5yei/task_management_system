@@ -30,34 +30,8 @@
 
 ### 2.1 整体架构
 
-```
-┌──────────────────────────────────────────────────────┐
-│                    前端 (Vue3 + Vite)                 │
-│  ┌──────────┬──────────┬──────────┬────────────────┐ │
-│  │ 登录注册  │ 任务管理  │ 数据仪表盘 │ 技术资讯     │ │
-│  └──────────┴──────────┴──────────┴────────────────┘ │
-│              │ Axios (REST API)                        │
-└──────────────┼───────────────────────────────────────┘
-               │ HTTP (JSON)
-┌──────────────┼───────────────────────────────────────┐
-│              ▼     后端 (Spring Boot 3.x)              │
-│  ┌────────────────────────────────────────────────┐  │
-│  │           Controller 层 (REST API)              │  │
-│  ├────────────────────────────────────────────────┤  │
-│  │           Service 层 (业务逻辑)                  │  │
-│  ├────────────────────────────────────────────────┤  │
-│  │           Repository 层 (JPA)                   │  │
-│  ├────────────────────────────────────────────────┤  │
-│  │  Spring Security + JWT    定时任务    Excel导出  │  │
-│  └────────────────────────────────────────────────┘  │
-│              │                                         │
-│         ┌────┴────┐                                   │
-│         │ MySQL   │  ← 也可切换 H2                     │
-│         └─────────┘                                   │
-│                                                        │
-│    外部API: Hacker News API (技术资讯)                   │
-└────────────────────────────────────────────────────────┘
-```
+<img width="1149" height="659" alt="{54CA38D1-92AB-4BDB-B60E-81947F0EEA8A}" src="https://github.com/user-attachments/assets/5b2da572-3e8a-427f-830c-2535f160e00a" />
+
 
 ### 2.2 后端包结构
 
@@ -103,39 +77,8 @@ src/
 
 ### 3.1 ER图
 
-```
-┌──────────────┐       ┌──────────────────┐
-│    users     │       │      tasks       │
-├──────────────┤       ├──────────────────┤
-│ id (PK)      │◄──┐   │ id (PK)          │
-│ username     │   │   │ title            │
-│ password     │   │   │ description      │
-│ name         │   └───│ creator_id (FK)  │
-│ email        │   ┌───│ assignee_id (FK) │
-│ phone        │   │   │ status           │
-│ role         │   │   │ priority         │
-│ mentor_id(FK)│───┘   │ deadline         │
-│ created_at   │       │ related_news_url │
-│ updated_at   │       │ related_news_title│
-└──────────────┘       │ tags             │
-                       │ created_at       │
-                       │ updated_at       │
-                       └────────┬─────────┘
-                                │
-               ┌────────────────┼────────────────┐
-               │                │                │
-    ┌──────────▼──────┐  ┌─────▼───────────┐
-    │ task_comments   │  │status_change_log│
-    ├─────────────────┤  ├─────────────────┤
-    │ id (PK)         │  │ id (PK)         │
-    │ task_id (FK)    │  │ task_id (FK)    │
-    │ user_id (FK)    │  │ from_status     │
-    │ content         │  │ to_status       │
-    │ created_at      │  │ changed_by      │
-    └─────────────────┘  │ changed_at      │
-                         │ remark          │
-                         └─────────────────┘
-```
+<img width="992" height="664" alt="{7E9BFE5B-C50E-4A87-A447-D164163142D6}" src="https://github.com/user-attachments/assets/8ec0f966-8d1f-4ccc-a219-3d637ec0e9dd" />
+
 
 ### 3.2 表设计详情
 
@@ -353,12 +296,19 @@ npm run build
 | JWT签名失败 | secret长度不足 | 确保jwt.secret足够长(256位以上) |
 
 - 以上是claude认为的常见问题，实际上我遇到的问题一共有四个
+
 | 问题 | 原因 | 解决方案 |
 |------|------|---------|
 |数据库连接失败|密码错误|application.yml中password修改为自己的密码|
 |编译错误|`news.cache-minutes` 占位符路径错误|cache-minutes 嵌套在 news.api 下所以改成news.api.cache-minutes|
 |编译错误|jwt库方法不兼容Jwts.parserBuilder() 被废除|改用Jwts.parser() |
 |编译错误|找不到TaskComment类|不再直接引用 Entity 的 TaskComment，所有 API 输入输出都走 DTO 层|
+
+<img width="1280" height="763" alt="屏幕截图 2026-06-24 202502" src="https://github.com/user-attachments/assets/288a8f8a-01b2-458d-8b19-6beeb1b7aef0" />
+
+<img width="1280" height="763" alt="屏幕截图 2026-06-24 202519" src="https://github.com/user-attachments/assets/2d415cd9-4166-4aea-802f-6a9cca7110a4" />
+
+
 
 ### 8.2 前端问题
 
@@ -442,3 +392,18 @@ task-management-system/
     ├── init.sql                      # 数据库脚本
     └── DESIGN.md                     # 本设计文档
 ```
+
+## 10.运行效果
+
+-不放多了就放两张截图吧
+
+<img width="1280" height="731" alt="屏幕截图 2026-06-24 202142" src="https://github.com/user-attachments/assets/350c2408-ab39-4440-838f-a6b24fbb743b" />
+
+<img width="1280" height="730" alt="屏幕截图 2026-06-24 202241" src="https://github.com/user-attachments/assets/484464d6-7e97-4ace-b79a-6e766842183c" />
+
+## 11.ai使用情况
+
+- 基本90%都是ai辅助完成的
+- 先用claude code 生成所有框架
+- 实际跑通借助了deepseek，处理了一些依赖版本问题，和编译错误的情况
+- 然后架构图和er图是豆包辅助完成的
